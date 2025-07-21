@@ -75,7 +75,7 @@
                             @csrf
                             <div class="flex items-center">
                                 <input type="text" name="body" class="w-full border-gray-300 rounded-l-md" placeholder="Tambahkan komentar..." required>
-                                <button type="submit" class="bg-blue-500 px-4 py-2 rounded-r-md">Kirim</button>
+                                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-r-md">Kirim</button>
                             </div>
                         </form>
                     </div>

@@ -26,14 +26,7 @@
                         </div>
 
                         <div class="flex items-center justify-between">
-                            @can('delete', $post)
-                                <form action="{{ route('posts.destroy', $post) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-500">Hapus</button>
-                                </form>
-                            @endcan
-                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
                                 Simpan Perubahan
                             </button>
                         </div>
