@@ -6,13 +6,14 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
                     <!-- Post Header -->
                     <div class="flex justify-between items-center mb-4">
+                        {{-- Post Author --}}
                         <div class="flex items-center">
-                            <div class="font-bold text-lg">{{ $post->user->name }}</div>
+                            <span class="font-bold">{{ $post->user->name }}</span>
                         </div>
                         @can('update', $post)
                             <a href="{{ route('posts.edit', $post) }}" class="text-blue-500">Edit</a>
@@ -36,12 +37,14 @@
                                 <button type="submit" class="text-gray-500">🤍 {{ $post->likes->count() }} Suka</button>
                             </form>
                         @endif
+                        <div class="text-gray-500">💬 {{ $post->comments->count() }} Komentar</div>
                     </div>
 
                     <!-- Post Caption -->
                     <div class="mt-2">
                         <span class="font-bold">{{ $post->user->name }}</span>
-                        <span>{{ $post->caption }}</span>
+                        <br>
+                        <span class="text-gray-500">{{ $post->caption }}</span>
                     </div>
 
                     <!-- Comments Section -->
@@ -52,7 +55,7 @@
                                 <div class="flex justify-between">
                                     <div>
                                         <span class="font-bold">{{ $comment->user->name }}</span>
-                                        <span>{{ $comment->body }}</span>
+                                        <span class="text-gray-500">{{ $comment->body }}</span>
                                     </div>
                                     @can('delete', $comment)
                                         <form action="{{ route('comments.destroy', $comment) }}" method="POST">
@@ -72,7 +75,7 @@
                             @csrf
                             <div class="flex items-center">
                                 <input type="text" name="body" class="w-full border-gray-300 rounded-l-md" placeholder="Tambahkan komentar..." required>
-                                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-r-md">Kirim</button>
+                                <button type="submit" class="bg-blue-500 px-4 py-2 rounded-r-md">Kirim</button>
                             </div>
                         </form>
                     </div>

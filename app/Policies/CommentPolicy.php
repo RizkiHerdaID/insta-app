@@ -13,7 +13,6 @@ class CommentPolicy
      */
     public function delete(User $user, Comment $comment): bool
     {
-        // User can delete their own comment OR the owner of the post can delete the comment
-        return $user->id === $comment->user_id || $user->id === $comment->post->user_id;
+        return $user->id === $comment->user_id;
     }
 }

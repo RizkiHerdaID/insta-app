@@ -11,16 +11,11 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="space-y-6">
                 @forelse ($posts as $post)
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 bg-white border-b border-gray-200">
-                            <!-- Post Header -->
-                            <div class="flex items-center mb-4">
-                                <div class="font-bold text-lg">{{ $post->user->name }}</div>
-                            </div>
-
                             <!-- Post Image -->
                             <a href="{{ route('posts.show', $post) }}">
                                 <img src="{{ asset('storage/' . $post->image) }}" alt="Post Image" class="w-full rounded-lg">
@@ -47,6 +42,7 @@
                             <!-- Post Caption -->
                             <div class="mt-2">
                                 <span class="font-bold">{{ $post->user->name }}</span>
+                                <br>
                                 <span>{{ $post->caption }}</span>
                             </div>
                         </div>
